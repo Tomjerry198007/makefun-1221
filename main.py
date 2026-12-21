@@ -1,18 +1,18 @@
-"""Backup plan for the evening the Wi-Fi gives up on us."""
+"""A windowsill plant delivers its quiet resignation."""
 
-import os
+from pathlib import Path
 
-TEXT = (
-    "If Wi-Fi dies, we light a candle, rename the router 'Library,' "
-    "and take turns reading the snack labels aloud like breaking news."
+LINE = (
+    "I have stopped reaching for the sun; it only ever showed me the dust, "
+    "the closed window, and you watering the fake plant with more care."
 )
 
 
-def emit() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(TEXT + "\n")
+def main() -> None:
+    target = Path("/output/entry.txt")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(LINE + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
-    emit()
+    main()
