@@ -1,18 +1,18 @@
-"""Negotiating five more minutes with the alarm clock."""
+"""An excuse for sleeping straight through the alarm."""
 
-from pathlib import Path
+import os
 
-EXCUSE = (
-    "Five more minutes, alarm: I was mid-dream being promoted, and waking "
-    "up now would be quitting before the corner office."
+ENTRY = (
+    "I heard you, alarm; I just filed you under 'background music for the "
+    "dream where I was already up and making tea.'"
 )
 
 
-def write_entry() -> None:
-    destination = Path("/output/entry.txt")
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_text(EXCUSE + "\n", encoding="utf-8")
+def produce() -> None:
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as stream:
+        stream.write(ENTRY + "\n")
 
 
 if __name__ == "__main__":
-    write_entry()
+    produce()
