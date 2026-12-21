@@ -1,18 +1,18 @@
-"""The fridge mutters about its 2 a.m. visitor."""
+"""Negotiating five more minutes with the alarm clock."""
 
-import os
+from pathlib import Path
 
-GRUMBLE = (
-    "2 a.m. and he is back for the cheese he swore was for guests, "
-    "while I hum all night keeping his leftovers alive for no thanks."
+EXCUSE = (
+    "Five more minutes, alarm: I was mid-dream being promoted, and waking "
+    "up now would be quitting before the corner office."
 )
 
 
-def run() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as out:
-        out.write(GRUMBLE + "\n")
+def write_entry() -> None:
+    destination = Path("/output/entry.txt")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(EXCUSE + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
-    run()
+    write_entry()
