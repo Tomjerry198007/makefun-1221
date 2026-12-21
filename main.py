@@ -1,18 +1,18 @@
-"""A windowsill plant delivers its quiet resignation."""
+"""The fridge mutters about its 2 a.m. visitor."""
 
-from pathlib import Path
+import os
 
-LINE = (
-    "I have stopped reaching for the sun; it only ever showed me the dust, "
-    "the closed window, and you watering the fake plant with more care."
+GRUMBLE = (
+    "2 a.m. and he is back for the cheese he swore was for guests, "
+    "while I hum all night keeping his leftovers alive for no thanks."
 )
 
 
-def main() -> None:
-    target = Path("/output/entry.txt")
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(LINE + "\n", encoding="utf-8")
+def run() -> None:
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as out:
+        out.write(GRUMBLE + "\n")
 
 
 if __name__ == "__main__":
-    main()
+    run()
